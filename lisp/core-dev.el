@@ -1,6 +1,12 @@
 ;;; core-dev.el --- Shared programming tools -*- lexical-binding: t; -*-
 
 ;; Language servers enable definitions, diagnostics and smarter completion.
+;; Use Eglot 1.24+ from GNU ELPA instead of Emacs 30's 1.17: it adds pull
+;; diagnostics, which TypeScript 7's server (`tsc --lsp') relies on.
+(unless (package-installed-p 'eglot '(1 24))
+  (let ((package-install-upgrade-built-in t))
+    (package-refresh-contents)
+    (package-install 'eglot)))
 (use-package eglot
   :ensure nil
   :bind (:map eglot-mode-map
@@ -13,10 +19,10 @@
   (eglot-extend-to-xref t)              ; keep jumped-to library files managed
   (eglot-events-buffer-config '(:size 0 :format full))) ; no event logging
 
-(defun my/eglot-ensure-if (program)
-  "Return a hook function that starts Eglot when PROGRAM is installed."
+(defun my/eglot-ensure-if (&rest programs)
+  "Return a hook function that starts Eglot when one of PROGRAMS is installed."
   (lambda ()
-    (when (executable-find program)
+    (when (seq-some #'executable-find programs)
       (eglot-ensure))))
 
 ;; Automatically enable error checking in programming buffers.
