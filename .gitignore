@@ -1,0 +1,14 @@
+elpa/
+eln-cache/
+backups/
+auto-save-list/
+autosaves/
+.cache/
+history
+places
+recentf
+tree-sitter/
+transient/
+eshell/
+projects
+custom.el
