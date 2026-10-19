@@ -25,6 +25,7 @@
 (require 'core-completion)
 (require 'core-treesit)
 (require 'core-dev)
+(require 'lang-cpp)
 (require 'lang-web)
 (require 'lang-php)
 ;;; init.el ends here
