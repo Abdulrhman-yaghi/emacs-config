@@ -23,6 +23,7 @@
 (require 'core-defaults)
 (require 'core-ui)
 (require 'core-completion)
+(require 'core-treesit)
 (require 'core-dev)
 (require 'lang-web)
 (require 'lang-php)
