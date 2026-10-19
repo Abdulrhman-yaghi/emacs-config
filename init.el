@@ -28,4 +28,6 @@
 (require 'lang-cpp)
 (require 'lang-web)
 (require 'lang-php)
+(require 'lang-python)
+(require 'lang-sql)
 ;;; init.el ends here
