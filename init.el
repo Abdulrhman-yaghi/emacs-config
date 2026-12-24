@@ -30,4 +30,5 @@
 (require 'lang-php)
 (require 'lang-python)
 (require 'lang-sql)
+(require 'core-vscode)                  ; last, so its keys win
 ;;; init.el ends here
