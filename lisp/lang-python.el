@@ -23,6 +23,25 @@
       `(:python (:pythonPath ,(expand-file-name "bin/python" venv))))))
 (setq-default eglot-workspace-configuration #'my/eglot-workspace-config)
 
+;; C-F5 runs the file, like VS Code's Run button: from the project root, with
+;; the project's virtualenv when there is one. The output buffer accepts
+;; typing, so input() works.
+(defun my/python-run-file ()
+  "Save and run the current Python file."
+  (interactive)
+  (save-buffer)
+  (let* ((project (project-current))
+         (default-directory (if project (project-root project) default-directory))
+         (venv (seq-find #'file-directory-p '(".venv" "venv")))
+         (python (if venv
+                     (expand-file-name "bin/python" venv)
+                   (or (executable-find "python3") "python"))))
+    (compile (format "%s -u %s" (shell-quote-argument python)
+                     (shell-quote-argument (file-relative-name buffer-file-name)))
+             t)))
+(with-eval-after-load 'python
+  (keymap-set python-base-mode-map "C-<f5>" #'my/python-run-file))
+
 ;; Format with Ruff (replaces apheleia's default, black).
 (with-eval-after-load 'apheleia-formatters
   (setf (alist-get 'python-ts-mode apheleia-mode-alist) 'ruff
